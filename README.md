@@ -1,33 +1,30 @@
-# Instalace Johana — elektroinstalace chaty
+# Rozvaděč — Chata Johana
 
-Kompletní podklady pro elektroinstalaci chaty (sklep + přízemí + patro), TN-C-S, přívod zemí, fakturační jištění 3×20 A.
+Elektroinstalace chaty, TN-C-S. Skříň **Hager Volta 3×12**, přístroje **Eaton**. Dokumentace skutečného zapojení.
 
-## Soubory
+## Topologie
 
-| Soubor | Obsah |
+```
+HDS (fakturační jistič 3×20A)
+ └─ přívod zemí (TN-C) ─> RH (Hager Volta 3×12, 35/36 mod.)
+     SPD T1+T2 SPBT12-280/3 (TN-C) → rozdělení PEN → jistič 3×B20 → chránič 4P 25A/30mA
+```
+
+## RH — osazení
+
+| Řada | Osazení |
 |---|---|
-| `chata_elektroinstalace.xlsx` | Seznam okruhů, kusovník rozvaděče (Schrack), instalační materiál, rozpočet |
-| `chata_elektroinstalace_dokumentace.docx` | Technický popis — koncepce jištění, okruhy, pokyny k zapojení, rozpočet |
-| `schema_rozvadec.svg` | Jednopólové schéma rozvaděče |
-| `schrack_objednavka_chata.csv` | Import do košíku schrack.cz (obj. číslo;množství) |
+| 1 | SPD SPBT12-280/3 · jistič 3×B20 · chránič PFS25/4/003-A · RCBO B16 Zásuvky patro + Z-Rozvaděč (L1) |
+| 2 | Z-380V 3×B16 · Sporák 3×B16 · RCBO B16: Myčka + Z-kuchyň (L1), Ohřívač + Z-linka (L2), Vodárna + pračka (L3) |
+| 3 | Zas230V Z-SD230-BS (z F1) · RCBO B16 Zásuvky 230V (L1) → B10 SV-Světla, B10 Z-Koupelna · RCBO B16 Zásuvky sklep (L2) → B10 SV-Sklep · RCBO B16 Boiler (L3) |
 
-## Koncepce
+## Obsah repozitáře
 
-- Vstup: selektivní chránič **BC064130** (40/4/0,3 A+S) = hlavní vypínač + protipožární ochrana
-- Přepěťová ochrana **T2** (IS010448) — přívod zemí, T1 netřeba
-- Každý okruh vč. světel na vlastním **RCBO 30 mA** (BO668616 / BO668610)
-- Lednice (F5) samostatně — zůstává pod napětím při odjezdu
-- Sporák (F4) jen 3P B16; 3f zásuvka sklep (F10) za chráničem 25/4/0,03 (BC652103)
-- Rozvodnice **BK080003** (zapuštěná 3×12 = 36 M), obsazeno 27 M, rezerva 9 M
-- Sklep povrchově v PVC trubkách, přístroje IP44; zbytek pod omítku, nové KU68, ABB Tango (dvojzásuvky)
+- `rozvaděč_johana.xlsx` — specifikace: Přehled (schéma), Rozvaděč, Popisky
+- `rozvaděč_johana.pdf` — tiskový výstup (A4 na šířku); popisky ve skutečné velikosti 17,5 mm/modul, tisknout na 100 %
 
-## Rozpočet (červenec 2026, ceny schrack.cz)
+## Poznámky
 
-| | bez DPH | s DPH |
-|---|---|---|
-| Rozvaděč | 13 893 Kč | 16 810 Kč |
-| Instalační materiál | 11 883 Kč | 14 378 Kč |
-| Rezerva 10 % | 2 578 Kč | 3 119 Kč |
-| **Celkem materiál** | **28 354 Kč** | **34 308 Kč** |
-
-Nezahrnuje práci, vnitřní svítidla a výchozí revizi (ČSN 33 2000-6).
+- Katalogová čísla označená `ověřit*` (PFS25/4/003-A, PL7-B10/1) potvrdit u distributora.
+- Kabely převzaty z projektu 07/2026, ověřit proti skutečnosti.
+- Původní projektová verze (07/2026, Schrack) je v historii gitu.
